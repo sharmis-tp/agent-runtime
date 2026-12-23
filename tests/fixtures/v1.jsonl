@@ -1,0 +1,15 @@
+{"at":1798030907596,"event":"started","version":1,"agent":{"model":"mock","system":"","max_tokens":16000,"effort":null,"limits":{"max_turns":50,"max_total_tokens":null,"max_cost":null,"run_timeout":{"secs":3600,"nanos":0},"model_timeout":{"secs":600,"nanos":0},"tool_timeout":{"secs":120,"nanos":0},"parallel_tools":8,"max_tool_output":100000}},"tools":[{"name":"pay","description":"","input_schema":{"type":"object"}},{"name":"read","description":"","input_schema":{"type":"object"}}],"input":"go"}
+{"at":1798030907614,"event":"model_replied","request":"651887734134729923fccd1ba678adfd","response":{"content":[{"type":"tool_use","id":"r","name":"read","input":{"key":"read0"}},{"type":"tool_use","id":"p","name":"pay","input":{"key":"pay0"}}],"stop":"tool_use","usage":{"input":100,"output":10,"cache_read":0,"cache_write":0}},"cost":null,"attempts":1,"ms":0}
+{"at":1798030907616,"event":"tools_started","calls":[0,1]}
+{"at":1798030907618,"event":"tool_finished","call":1,"output":{"content":"pay0","is_error":false},"ms":0}
+{"at":1798030907620,"event":"tool_finished","call":0,"output":{"content":"read0","is_error":false},"ms":1}
+{"at":1798030907621,"event":"model_replied","request":"a76e901a9a0e02875d543e2b61df2ebd","response":{"content":[{"type":"tool_use","id":"r","name":"read","input":{"key":"read1"}},{"type":"tool_use","id":"p","name":"pay","input":{"key":"pay1"}}],"stop":"tool_use","usage":{"input":100,"output":10,"cache_read":0,"cache_write":0}},"cost":null,"attempts":1,"ms":0}
+{"at":1798030907623,"event":"tools_started","calls":[0,1]}
+{"at":1798030907625,"event":"tool_finished","call":1,"output":{"content":"pay1","is_error":false},"ms":0}
+{"at":1798030907626,"event":"tool_finished","call":0,"output":{"content":"read1","is_error":false},"ms":1}
+{"at":1798030907628,"event":"model_replied","request":"ce07b316076c1b8763986cabb87aed61","response":{"content":[{"type":"tool_use","id":"r","name":"read","input":{"key":"read2"}},{"type":"tool_use","id":"p","name":"pay","input":{"key":"pay2"}}],"stop":"tool_use","usage":{"input":100,"output":10,"cache_read":0,"cache_write":0}},"cost":null,"attempts":1,"ms":0}
+{"at":1798030907630,"event":"tools_started","calls":[0,1]}
+{"at":1798030907632,"event":"tool_finished","call":1,"output":{"content":"pay2","is_error":false},"ms":0}
+{"at":1798030907633,"event":"tool_finished","call":0,"output":{"content":"read2","is_error":false},"ms":1}
+{"at":1798030907636,"event":"model_replied","request":"bb53f97592081e512e7f9877f6cb4af2","response":{"content":[{"type":"text","text":"done"}],"stop":"end_turn","usage":{"input":100,"output":10,"cache_read":0,"cache_write":0}},"cost":null,"attempts":1,"ms":0}
+{"at":1798030907637,"event":"finished","outcome":{"kind":"completed","text":"done"}}

@@ -1,0 +1,53 @@
+[package]
+name = "agent-runtime"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94.1"
+description = "A crash-safe, replayable runtime for LLM agents"
+license = "MIT"
+readme = "README.md"
+publish = false
+
+[features]
+# The Claude provider, using the official Anthropic SDK.
+claude = ["dep:anthropic"]
+
+[dependencies]
+anthropic = { version = "0.5", optional = true }
+async-trait = "0.1"
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tracing = "0.1"
+
+[dev-dependencies]
+anthropic = { version = "0.5", features = ["test-util"] }
+proptest = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "test-util"] }
+tracing-subscriber = "0.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lib]
+bench = false
+
+[[bin]]
+name = "agent-journal"
+bench = false
+
+[[bench]]
+name = "overhead"
+harness = false
+
+[[example]]
+name = "claude"
+required-features = ["claude"]
+
+[[test]]
+name = "claude"
+required-features = ["claude"]
